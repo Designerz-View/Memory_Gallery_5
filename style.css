@@ -1,0 +1,227 @@
+/* ─────────────────────────────────────────────
+   IMPORTS
+   ───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap');
+
+/* ─────────────────────────────────────────────
+   RESET & CORE
+   ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #08080a;
+    --text-main: #ffffff;
+    --text-muted: #888890;
+    --radius: 20px;
+    --transition: 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    gap: 3vh;
+}
+
+/* ─────────────────────────────────────────────
+   HEADER
+   ───────────────────────────────────────────── */
+.site-header {
+    text-align: center;
+    animation: fadeInDown 1s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #fff, #c4c4cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.brand-tagline {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ─────────────────────────────────────────────
+   GALLERY CONTAINER
+   ───────────────────────────────────────────── */
+.container {
+    display: flex;
+    width: 90vw;
+    max-width: 1200px;
+    height: 65vh;
+    gap: 12px;
+}
+
+/* ─────────────────────────────────────────────
+   PANEL
+   ───────────────────────────────────────────── */
+.panel {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: var(--radius);
+    cursor: pointer;
+    flex: 0.5;
+    position: relative;
+    overflow: hidden;
+    transition: flex var(--transition);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.panel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.8) 0%,
+            rgba(0, 0, 0, 0.3) 40%,
+            rgba(0, 0, 0, 0.0) 100%);
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+}
+
+.panel:hover .panel-overlay {
+    opacity: 0.9;
+}
+
+/* ─────────────────────────────────────────────
+   PANEL CONTENT (Visible when active)
+   ───────────────────────────────────────────── */
+.panel-content {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease 0s, transform 0.4s ease 0s;
+    pointer-events: none;
+}
+
+.panel.active .panel-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+}
+
+.panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.5rem);
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+    white-space: nowrap;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ─────────────────────────────────────────────
+   VERTICAL CLOSED LABEL
+   ───────────────────────────────────────────── */
+.panel::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-90deg);
+    transform-origin: center center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.panel.active::after {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* ─────────────────────────────────────────────
+   ACTIVE STATE
+   ───────────────────────────────────────────── */
+.panel.active {
+    flex: 4;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.panel.active .panel-overlay {
+    opacity: 0.4;
+    /* Let the image show clearly */
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .container {
+        width: 95vw;
+        height: 70vh;
+        gap: 8px;
+    }
+
+    .panel-content {
+        bottom: 20px;
+        left: 20px;
+    }
+
+    .panel::after {
+        bottom: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        gap: 2vh;
+    }
+
+    .container {
+        gap: 6px;
+    }
+
+    .panel:nth-of-type(4),
+    .panel:nth-of-type(5) {
+        display: none;
+    }
+}
