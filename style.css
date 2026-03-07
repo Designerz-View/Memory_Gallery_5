@@ -18,27 +18,29 @@
     --bg-color: #08080a;
     --text-main: #ffffff;
     --text-muted: #888890;
-    --radius: 20px;
-    --transition: 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    --radius: 18px;
+    --panel-height: 62vh;
+    --panel-collapsed: 72px;
+    --panel-expanded: 75vw;
+    --transition: 0.65s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-html,
-body {
+html {
     height: 100%;
-    overflow: hidden;
 }
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    margin: 0;
     gap: 3vh;
+    overflow: hidden;
+    /* no page scroll on mobile — gallery handles its own scroll */
 }
 
 /* ─────────────────────────────────────────────
@@ -47,6 +49,7 @@ body {
 .site-header {
     text-align: center;
     animation: fadeInDown 1s ease-out;
+    padding: 0 16px;
 }
 
 @keyframes fadeInDown {
@@ -63,10 +66,10 @@ body {
 
 .brand-name {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(1.6rem, 6vw, 3rem);
     font-weight: 600;
     letter-spacing: -0.02em;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     background: linear-gradient(135deg, #fff, #c4c4cc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -74,21 +77,46 @@ body {
 }
 
 .brand-tagline {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--text-muted);
 }
 
 /* ─────────────────────────────────────────────
-   GALLERY CONTAINER
+   GALLERY WRAPPER — handles horizontal scroll
+   ───────────────────────────────────────────── */
+.gallery-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    /* smooth touch scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
+    /* hide scrollbar but keep scroll functionality */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
+    padding: 0 16px;
+}
+
+.gallery-wrapper::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+/* ─────────────────────────────────────────────
+   GALLERY CONTAINER — flex row, no wrapping
    ───────────────────────────────────────────── */
 .container {
     display: flex;
-    width: 90vw;
-    max-width: 1200px;
-    height: 65vh;
-    gap: 12px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    height: var(--panel-height);
+    gap: 10px;
+    /* shrink to content — allows any number of panels */
+    width: max-content;
+    min-width: 100%;
 }
 
 /* ─────────────────────────────────────────────
@@ -100,128 +128,204 @@ body {
     background-repeat: no-repeat;
     border-radius: var(--radius);
     cursor: pointer;
-    flex: 0.5;
+    /* collapsed state: thin vertical strip */
+    width: var(--panel-collapsed);
+    flex-shrink: 0;
+    height: 100%;
     position: relative;
     overflow: hidden;
-    transition: flex var(--transition);
+    transition:
+        width var(--transition),
+        box-shadow 0.4s ease;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    /* snap to grid when scrolling */
+    scroll-snap-align: start;
 }
 
+/* ─────────────────────────────────────────────
+   GRADIENT OVERLAY
+   ───────────────────────────────────────────── */
 .panel-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(to top,
-            rgba(0, 0, 0, 0.8) 0%,
-            rgba(0, 0, 0, 0.3) 40%,
-            rgba(0, 0, 0, 0.0) 100%);
-    opacity: 0.7;
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.3) 45%,
+            rgba(0, 0, 0, 0.05) 100%);
+    opacity: 0.75;
     transition: opacity 0.4s ease;
 }
 
-.panel:hover .panel-overlay {
-    opacity: 0.9;
+.panel.active .panel-overlay {
+    opacity: 0.35;
 }
 
 /* ─────────────────────────────────────────────
-   PANEL CONTENT (Visible when active)
+   PANEL CONTENT (shown when active)
    ───────────────────────────────────────────── */
 .panel-content {
     position: absolute;
-    bottom: 30px;
-    left: 30px;
-    right: 30px;
+    bottom: 22px;
+    left: 20px;
+    right: 20px;
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.4s ease 0s, transform 0.4s ease 0s;
+    transform: translateY(16px);
+    transition: opacity 0.35s ease 0s, transform 0.35s ease 0s;
     pointer-events: none;
 }
 
 .panel.active .panel-content {
     opacity: 1;
     transform: translateY(0);
-    transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+    transition: opacity 0.45s ease 0.35s, transform 0.45s ease 0.35s;
 }
 
 .panel-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(1.4rem, 3vw, 2.5rem);
+    font-size: clamp(1.2rem, 4vw, 2.2rem);
     font-weight: 600;
     color: #fff;
     margin: 0;
-    white-space: nowrap;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
 }
 
 /* ─────────────────────────────────────────────
-   VERTICAL CLOSED LABEL
+   ROTATED LABEL on collapsed panels
    ───────────────────────────────────────────── */
 .panel::after {
     content: attr(data-title);
     position: absolute;
-    bottom: 40px;
+    bottom: 44px;
     left: 50%;
     transform: translateX(-50%) rotate(-90deg);
     transform-origin: center center;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.85);
     white-space: nowrap;
     opacity: 1;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
     pointer-events: none;
 }
 
 .panel.active::after {
     opacity: 0;
-    transition: opacity 0.2s ease;
 }
 
 /* ─────────────────────────────────────────────
-   ACTIVE STATE
+   ACTIVE STATE — expand this panel
    ───────────────────────────────────────────── */
 .panel.active {
-    flex: 4;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
-}
-
-.panel.active .panel-overlay {
-    opacity: 0.4;
-    /* Let the image show clearly */
+    width: var(--panel-expanded);
+    box-shadow: 0 8px 36px rgba(0, 0, 0, 0.55);
 }
 
 /* ─────────────────────────────────────────────
-   RESPONSIVE
+   SCROLL HINT DOTS (visual cue)
    ───────────────────────────────────────────── */
-@media (max-width: 768px) {
-    .container {
-        width: 95vw;
-        height: 70vh;
-        gap: 8px;
+.scroll-hint {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.5;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.scroll-hint span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+
+.scroll-hint span:nth-child(2) {
+    animation: blink 1.5s 0.25s infinite;
+}
+
+.scroll-hint span:nth-child(3) {
+    animation: blink 1.5s 0.5s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
     }
 
-    .panel-content {
-        bottom: 20px;
-        left: 20px;
-    }
-
-    .panel::after {
-        bottom: 30px;
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
     }
 }
 
-@media (max-width: 480px) {
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+}
+
+/* hide hint once user interacts */
+.scroll-hint.hidden {
+    display: none;
+}
+
+/* ─────────────────────────────────────────────
+   DESKTOP OVERRIDES (≥ 768 px)
+   On desktop: the classic expanding-panel look
+   stays in a fixed-width, no-scroll container.
+   ───────────────────────────────────────────── */
+@media (min-width: 768px) {
+    :root {
+        --panel-collapsed: 0.5fr;
+        /* used only for reference */
+        --panel-expanded: 4fr;
+        --panel-height: 65vh;
+    }
+
     body {
-        gap: 2vh;
+        overflow: hidden;
+    }
+
+    .gallery-wrapper {
+        overflow: hidden;
+        /* no horizontal scroll on desktop */
+        padding: 0;
+        width: 90vw;
+        max-width: 1200px;
     }
 
     .container {
-        gap: 6px;
+        width: 100%;
+        /* switch back to flex-based expansion */
     }
 
-    .panel:nth-of-type(4),
-    .panel:nth-of-type(5) {
+    .panel {
+        /* reset mobile width approach — use flex on desktop */
+        width: auto;
+        flex: 0.5;
+        transition:
+            flex var(--transition),
+            box-shadow 0.4s ease;
+    }
+
+    .panel.active {
+        flex: 4;
+        width: auto;
+    }
+
+    .scroll-hint {
         display: none;
+        /* not needed on desktop */
     }
 }

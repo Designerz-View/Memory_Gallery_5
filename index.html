@@ -22,50 +22,57 @@
         <p class="brand-tagline">Choose your destination</p>
     </header>
 
-    <!-- Main Gallery -->
-    <main class="container">
+    <!-- Scroll hint (mobile only) -->
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span></span><span></span><span></span>
+    </div>
 
-        <div class="panel active" data-title="French Polynesia"
-            style="background-image: url('https://images.pexels.com/photos/1174732/pexels-photo-1174732.jpeg')">
-            <div class="panel-overlay"></div>
-            <div class="panel-content">
-                <h3 class="panel-title">French Polynesia</h3>
+    <!-- Gallery wrapper handles horizontal scroll on mobile -->
+    <div class="gallery-wrapper" id="galleryWrapper">
+        <main class="container" id="gallery">
+
+            <div class="panel active" data-title="French Polynesia"
+                style="background-image: url('https://images.pexels.com/photos/1174732/pexels-photo-1174732.jpeg')">
+                <div class="panel-overlay"></div>
+                <div class="panel-content">
+                    <h3 class="panel-title">French Polynesia</h3>
+                </div>
             </div>
-        </div>
 
-        <div class="panel" data-title="Maldives"
-            style="background-image: url('https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg')">
-            <div class="panel-overlay"></div>
-            <div class="panel-content">
-                <h3 class="panel-title">Maldives</h3>
+            <div class="panel" data-title="Maldives"
+                style="background-image: url('https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg')">
+                <div class="panel-overlay"></div>
+                <div class="panel-content">
+                    <h3 class="panel-title">Maldives</h3>
+                </div>
             </div>
-        </div>
 
-        <div class="panel" data-title="Cambodia"
-            style="background-image: url('https://images.pexels.com/photos/12001664/pexels-photo-12001664.jpeg')">
-            <div class="panel-overlay"></div>
-            <div class="panel-content">
-                <h3 class="panel-title">Cambodia</h3>
+            <div class="panel" data-title="Cambodia"
+                style="background-image: url('https://images.pexels.com/photos/12001664/pexels-photo-12001664.jpeg')">
+                <div class="panel-overlay"></div>
+                <div class="panel-content">
+                    <h3 class="panel-title">Cambodia</h3>
+                </div>
             </div>
-        </div>
 
-        <div class="panel" data-title="Hawaii"
-            style="background-image: url('https://images.pexels.com/photos/3948134/pexels-photo-3948134.jpeg')">
-            <div class="panel-overlay"></div>
-            <div class="panel-content">
-                <h3 class="panel-title">Hawaii</h3>
+            <div class="panel" data-title="Hawaii"
+                style="background-image: url('https://images.pexels.com/photos/3948134/pexels-photo-3948134.jpeg')">
+                <div class="panel-overlay"></div>
+                <div class="panel-content">
+                    <h3 class="panel-title">Hawaii</h3>
+                </div>
             </div>
-        </div>
 
-        <div class="panel" data-title="Bali"
-            style="background-image: url('https://images.pexels.com/photos/2088161/pexels-photo-2088161.jpeg')">
-            <div class="panel-overlay"></div>
-            <div class="panel-content">
-                <h3 class="panel-title">Bali</h3>
+            <div class="panel" data-title="Bali"
+                style="background-image: url('https://images.pexels.com/photos/2088161/pexels-photo-2088161.jpeg')">
+                <div class="panel-overlay"></div>
+                <div class="panel-content">
+                    <h3 class="panel-title">Bali</h3>
+                </div>
             </div>
-        </div>
 
-    </main>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
